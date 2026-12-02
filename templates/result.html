@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(rgba(8, 24, 50, 0.75),
+                rgba(8, 24, 50, 0.80)),
+                url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 550px;
+            background:
+            radial-gradient(circle at top left,
+            rgba(41, 155, 176, 0.16), transparent 45%),
+            radial-gradient(circle at bottom right,
+            rgba(23, 101, 165, 0.15), transparent 45%),
+            linear-gradient(135deg, #ffffff, #edf6fc, #e8f4f5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 55px 40px;
+            border-radius: 28px;
+            text-align: center;
+
+            box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.35),
+            inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            animation: fadeIn 0.8s ease;
+
+            position: relative;
+            overflow: hidden;
+            }
+        .success-icon {
+            width: 75px;
+            height: 75px;
+
+            background: #e5f7ef;
+
+            color: #15966b;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 38px;
+
+            margin: 0 auto 25px;
+        }
+
+        .result-container {
+    width: 100%;
+    max-width: 550px;
+
+    background:
+        radial-gradient(circle at top left,
+        rgba(41, 155, 176, 0.16), transparent 45%),
+        radial-gradient(circle at bottom right,
+        rgba(23, 101, 165, 0.15), transparent 45%),
+        linear-gradient(135deg, #ffffff, #edf6fc, #e8f4f5);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    padding: 55px 40px;
+
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+    animation: fadeIn 0.8s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+        .subtitle {
+            color: #78869a;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+        .price-box {
+            background: linear-gradient(
+                135deg,
+                #dff7f0,
+                #e0f1ff,
+                #e8eaff
+            );
+
+            border: 1px solid rgba(41, 155, 176, 0.2);
+
+            border-radius: 18px;
+
+            padding: 35px 15px;
+
+            margin-bottom: 30px;
+
+            box-shadow: 0 8px 25px rgba(23, 101, 165, 0.08);
+        }
+
+        .price-label {
+            color: #54766b;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #11815f;
+
+            font-size: 35px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+        }
+
+        .divider {
+            height: 1px;
+
+            background: #e5eaf0;
+
+            margin: 25px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            background: linear-gradient(90deg, #1765a5, #299bb0);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 20px rgba(23,101,165,0.3);
+        }
+
+        .footer {
+            margin-top: 30px;
+
+            color: #9aa6b5;
+
+            font-size: 11px;
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            .result-container {
+                padding: 40px 22px;
+            }
+
+            .result-container h1 {
+                font-size: 23px;
+            }
+
+            .price {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="result-container">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Prediction Successful!</h1>
+
+        <p class="subtitle">
+            Your estimated property value is ready.
+        </p>
+
+        <div class="price-box">
+
+            <p class="price-label">
+                🏡 Estimated House Price
+            </p>
+
+            <div class="price">
+                ₹ {{ prediction }}
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <a href="/" class="back-btn">
+            ← Back to Home
+        </a>
+
+        <div class="footer">
+            Powered by Machine Learning Technology
+            <br><br>
+            Real Estate Price Prediction System
+        </div>
+
+    </div>
+
+</body>
+</html>
